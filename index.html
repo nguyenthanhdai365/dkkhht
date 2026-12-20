@@ -1,0 +1,1098 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>KHHT &amp; Học bổng TDTU — Nguyễn Thanh Đại</title>
+  <meta name="theme-color" content="#991B1B">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="KHHT TDTU">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%23B91C1C'/%3E%3Crect x='14' y='92' width='100' height='10' rx='5' fill='%23FBBF24'/%3E%3Ctext x='64' y='66' font-family='Arial,sans-serif' font-size='38' font-weight='800' fill='white' text-anchor='middle'%3ETDTU%3C/text%3E%3Ctext x='64' y='84' font-family='Arial,sans-serif' font-size='13' font-weight='700' fill='%23FEE2E2' text-anchor='middle'%3EKHHT 15+%3C/text%3E%3C/svg%3E">
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%23B91C1C'/%3E%3Crect x='14' y='92' width='100' height='10' rx='5' fill='%23FBBF24'/%3E%3Ctext x='64' y='66' font-family='Arial,sans-serif' font-size='38' font-weight='800' fill='white' text-anchor='middle'%3ETDTU%3C/text%3E%3Ctext x='64' y='84' font-family='Arial,sans-serif' font-size='13' font-weight='700' fill='%23FEE2E2' text-anchor='middle'%3EKHHT 15+%3C/text%3E%3C/svg%3E">
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap');
+    :root {
+      --tdtu-primary: #B91C1C;
+      --tdtu-dark: #991B1B;
+      --tdtu-bg: #FAF8F5;
+    }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--tdtu-bg);
+      color: #1C1917;
+      -webkit-tap-highlight-color: transparent;
+      padding-bottom: calc(80px + env(safe-area-inset-bottom, 0px));
+    }
+    .font-mono-code {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; animation: fadeIn 0.18s ease-out; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .nav-btn.active {
+      color: #B91C1C;
+      font-weight: 700;
+    }
+    .nav-btn.active .nav-pill {
+      background-color: #FEE2E2;
+      color: #B91C1C;
+    }
+    .desktop-tab.active {
+      background-color: #B91C1C;
+      color: #FFFFFF;
+    }
+    .option-card.selected {
+      border-color: #B91C1C;
+      background-color: #FEF2F2;
+      box-shadow: 0 0 0 2px rgba(185, 28, 28, 0.16);
+    }
+    .check-done {
+      text-decoration: line-through;
+      color: #64748B;
+    }
+    input[type="range"] {
+      accent-color: #B91C1C;
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased">
+
+  <!-- Top Header -->
+  <header class="sticky top-0 z-30 bg-[#991B1B] text-white shadow-md">
+    <div class="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <div class="min-w-0">
+        <div class="flex items-center gap-2">
+          <span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-bold tracking-wide bg-amber-400 text-stone-950">TDTU 250403</span>
+          <span class="text-xs text-red-100 truncate">MSSV 42500214</span>
+        </div>
+        <h1 class="text-base sm:text-lg font-extrabold tracking-tight truncate mt-0.5">KHHT &amp; Học bổng — Thanh Đại</h1>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <div id="headerStatusBadge" class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-500/20 text-emerald-100 border border-emerald-300/30">
+          <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+          <span>Đạt chuẩn 15+ tín</span>
+        </div>
+        <button id="btnOpenHomeGuide" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 active:scale-95 transition text-xs font-semibold" title="Cách thêm ra màn hình chính">
+          <i data-lucide="smartphone" class="w-4 h-4"></i>
+          <span class="hidden sm:inline">Ghim app</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Desktop Tabs -->
+    <div class="hidden md:block bg-white border-b border-slate-200">
+      <div class="max-w-4xl mx-auto px-4 py-2 flex items-center gap-2">
+        <button type="button" data-tab="summer" class="desktop-tab active px-4 py-1.5 rounded-lg text-sm font-semibold text-slate-600 hover:bg-slate-100 transition flex items-center gap-1.5">
+          <i data-lucide="calendar-check" class="w-4 h-4"></i> Đăng ký Hè N2
+        </button>
+        <button type="button" data-tab="roadmap" class="desktop-tab px-4 py-1.5 rounded-lg text-sm font-semibold text-slate-600 hover:bg-slate-100 transition flex items-center gap-1.5">
+          <i data-lucide="bar-chart-3" class="w-4 h-4"></i> Lộ trình HK4–HK10
+        </button>
+        <button type="button" data-tab="electives" class="desktop-tab px-4 py-1.5 rounded-lg text-sm font-semibold text-slate-600 hover:bg-slate-100 transition flex items-center gap-1.5">
+          <i data-lucide="cpu" class="w-4 h-4"></i> Tự chọn &amp; Định hướng
+        </button>
+        <button type="button" data-tab="rules" class="desktop-tab px-4 py-1.5 rounded-lg text-sm font-semibold text-slate-600 hover:bg-slate-100 transition flex items-center gap-1.5">
+          <i data-lucide="award" class="w-4 h-4"></i> Luật Học bổng
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-4xl mx-auto px-4 pt-4 pb-6 space-y-4">
+
+    <!-- Quick KPI Strip -->
+    <section class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+      <div class="bg-white rounded-xl p-3 border border-slate-200 shadow-sm">
+        <div class="text-[11px] font-semibold text-slate-500 uppercase">HK4 hiện tại</div>
+        <div class="text-lg font-extrabold text-[#B91C1C] mt-0.5">15 tín</div>
+        <div class="text-[11px] text-emerald-700 font-medium">Đủ chuẩn HB</div>
+      </div>
+      <div class="bg-white rounded-xl p-3 border border-slate-200 shadow-sm">
+        <div class="text-[11px] font-semibold text-slate-500 uppercase">Phương án Hè N2</div>
+        <div id="kpiSummerVal" class="text-lg font-extrabold text-amber-600 mt-0.5">5 tín (A)</div>
+        <div id="kpiSummerSub" class="text-[11px] text-slate-500 font-medium">Trần an toàn: 7 tín</div>
+      </div>
+      <div class="bg-white rounded-xl p-3 border border-slate-200 shadow-sm">
+        <div class="text-[11px] font-semibold text-slate-500 uppercase">HK5 – HK6 – HK7</div>
+        <div id="kpiSplitVal" class="text-lg font-extrabold text-[#B91C1C] mt-0.5">16–15–16</div>
+        <div id="kpiSplitSub" class="text-[11px] text-emerald-700 font-medium">Mọi kỳ &ge; 15 tín</div>
+      </div>
+      <div class="bg-white rounded-xl p-3 border border-slate-200 shadow-sm">
+        <div class="text-[11px] font-semibold text-slate-500 uppercase">Tiến độ checklist</div>
+        <div id="kpiCheckVal" class="text-lg font-extrabold text-slate-800 mt-0.5">0 / 6</div>
+        <div class="w-full h-1.5 bg-slate-100 rounded-full mt-1.5 overflow-hidden">
+          <div id="kpiCheckBar" class="h-full bg-[#B91C1C] rounded-full transition-all duration-300" style="width: 0%;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 1: ĐĂNG KÝ HÈ N2 -->
+    <section id="tab-summer" class="tab-panel active space-y-4">
+      <div class="bg-amber-50 border border-amber-200 rounded-xl p-3.5 flex items-start gap-3">
+        <i data-lucide="zap" class="w-5 h-5 text-amber-600 shrink-0 mt-0.5"></i>
+        <div class="text-xs sm:text-sm text-amber-950 leading-relaxed">
+          <strong>Mở cổng ĐKKHHT Hè năm 2 (21/12/2026):</strong> Chọn phương án bên dưới để xem ngay danh sách mã môn, bấm copy nhanh và tick xác nhận khi đăng ký trên cổng TDTU.
+        </div>
+      </div>
+
+      <!-- Option Switcher -->
+      <div>
+        <h2 class="text-sm font-bold text-slate-700 uppercase tracking-wide mb-2">1. Chọn phương án Hè năm 2</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5" id="optionSelectorGrid">
+          <button type="button" data-option="A" class="option-card selected text-left bg-white border-2 border-slate-200 rounded-xl p-3.5 transition hover:border-[#B91C1C]">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-sm font-extrabold text-[#B91C1C]">Option A (5 tín)</span>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800">Khuyên dùng</span>
+            </div>
+            <p class="text-xs text-slate-600 mt-1">3 môn (2–2–1) đúng nhịp hè năm 1. Chia <strong>16 – 15 – 16</strong>, dư 2 tín làm đệm.</p>
+          </button>
+
+          <button type="button" data-option="B" class="option-card text-left bg-white border-2 border-slate-200 rounded-xl p-3.5 transition hover:border-[#B91C1C]">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-sm font-extrabold text-[#B91C1C]">Option B (6 tín)</span>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-100 text-rose-900">Dọn ĐC HK7</span>
+            </div>
+            <p class="text-xs text-slate-600 mt-1">3 môn (2–2–2), không phụ thuộc TN ĐTCS. Chia <strong>15 – 15 – 16</strong>.</p>
+          </button>
+
+          <button type="button" data-option="C" class="option-card text-left bg-white border-2 border-slate-200 rounded-xl p-3.5 transition hover:border-[#B91C1C]">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-sm font-extrabold text-[#B91C1C]">Option C (7 tín)</span>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800">Kịch trần</span>
+            </div>
+            <p class="text-xs text-slate-600 mt-1">4 môn (2–2–2–1). Bắt buộc Nhóm TC1 = <strong>5 tín</strong> để giữ <strong>16 – 15 – 15</strong>.</p>
+          </button>
+        </div>
+      </div>
+
+      <!-- Course Registration List -->
+      <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="px-4 py-3 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2 bg-slate-50">
+          <div>
+            <h3 id="selectedOptionTitle" class="text-sm font-bold text-[#B91C1C]">Danh sách môn đăng ký — Option A (5 tín)</h3>
+            <p class="text-xs text-slate-500">Tick vào từng môn sau khi đăng ký xong trên cổng TDTU</p>
+          </div>
+          <button id="btnCopyAllCodes" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#B91C1C] text-white text-xs font-semibold hover:bg-[#991B1B] active:scale-95 transition">
+            <i data-lucide="copy" class="w-3.5 h-3.5"></i> Copy tất cả mã môn
+          </button>
+        </div>
+        <div id="summerCoursesList" class="divide-y divide-slate-100"></div>
+      </div>
+
+      <!-- Pre-Registration Portal Checklist -->
+      <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="px-4 py-3 border-b border-slate-100 bg-slate-50 flex items-center justify-between">
+          <h3 class="text-sm font-bold text-[#B91C1C]">Checklist kiểm tra trên cổng TDTU</h3>
+          <span class="text-[11px] font-semibold text-slate-500">Tự động lưu</span>
+        </div>
+        <div id="portalChecklist" class="divide-y divide-slate-100"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: LỘ TRÌNH HK4–HK10 -->
+    <section id="tab-roadmap" class="tab-panel space-y-4">
+      <!-- Interactive Scholarship Guardrail Simulator -->
+      <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-sm font-bold text-[#B91C1C] flex items-center gap-1.5">
+              <i data-lucide="sliders" class="w-4 h-4"></i> Bộ kiểm tra nhanh "Bẫy 15 tín" (HK5 – HK7)
+            </h2>
+            <p class="text-xs text-slate-500">Thử kéo số tín chỉ học hè để xem có bị hụt ngưỡng 15 tín giống HK3 không</p>
+          </div>
+          <span id="simStatusPill" class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">An toàn học bổng</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
+          <div>
+            <div class="flex justify-between text-xs font-semibold mb-1">
+              <span class="text-slate-600">Tổng tín đẩy sang Hè (N2 + N3):</span>
+              <span id="simSummerLabel" class="text-[#B91C1C] font-mono-code font-bold">5 tín</span>
+            </div>
+            <input id="simSummerRange" type="range" min="0" max="10" step="1" value="5" class="w-full cursor-pointer">
+            <div class="flex justify-between text-[10px] text-slate-400 mt-0.5">
+              <span>0 tín</span><span>5 tín</span><span>7 tín (trần)</span><span>10 tín</span>
+            </div>
+          </div>
+
+          <div>
+            <div class="text-xs font-semibold text-slate-600 mb-1.5">Số tín Nhóm Tự chọn 1 (HK7):</div>
+            <div class="flex gap-2">
+              <button type="button" data-tc1="4" class="sim-tc1-btn flex-1 py-1.5 rounded-lg text-xs font-bold border-2 border-[#B91C1C] bg-red-50 text-[#B91C1C]">4 tín (Tối thiểu)</button>
+              <button type="button" data-tc1="5" class="sim-tc1-btn flex-1 py-1.5 rounded-lg text-xs font-bold border-2 border-slate-200 bg-white text-slate-600">5 tín (Mở rộng)</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="simMessageBox" class="rounded-lg p-3 text-xs leading-relaxed bg-emerald-50 border border-emerald-200 text-emerald-900"></div>
+      </div>
+
+      <!-- Chart.js Comparison -->
+      <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <h3 id="chartTitle" class="text-sm font-bold text-[#B91C1C]">Biểu đồ tín chỉ: Sơ đồ gốc vs. Option A</h3>
+          <span class="text-[11px] font-semibold text-stone-900">--- Ngưỡng HB: 15 tín</span>
+        </div>
+        <div class="relative h-64 w-full">
+          <canvas id="creditsChart"></canvas>
+        </div>
+        <p class="text-[11px] text-slate-500 mt-2 text-center">HK8 (12 tín) &amp; HK9 (10 tín) giữ đúng sơ đồ để hưởng ngoại lệ &lt; 15 tín. HK10 (12 tín) là học kỳ cuối không xét HB KKHT.</p>
+      </div>
+
+      <!-- Semester-by-Semester Accordion Cards -->
+      <div class="space-y-2.5">
+        <div class="flex items-center justify-between">
+          <h3 class="text-sm font-bold text-slate-700 uppercase tracking-wide">Chi tiết từng học kỳ (HK4 &rarr; HK10)</h3>
+          <button id="btnToggleAllSem" type="button" class="text-xs font-semibold text-[#B91C1C] hover:underline">Mở rộng tất cả</button>
+        </div>
+        <div id="semestersAccordion" class="space-y-2"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: TỰ CHỌN & ĐỊNH HƯỚNG -->
+    <section id="tab-electives" class="tab-panel space-y-4">
+      <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-4">
+        <h2 class="text-sm font-bold text-[#B91C1C] mb-2">Chọn mũi nhọn chuyên ngành để gợi ý nhanh</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="border border-slate-200 rounded-xl p-3.5 bg-slate-50 flex flex-col justify-between gap-2.5">
+            <div>
+              <div class="flex items-center gap-1.5 text-sm font-extrabold text-[#B91C1C]">
+                <i data-lucide="factory" class="w-4 h-4 text-[#C8102E]"></i> Hướng 1: PLC / SCADA &amp; TĐH Công nghiệp
+              </div>
+              <p class="text-xs text-slate-600 mt-1">Thế mạnh việc làm rộng tại nhà máy, KCN, công ty SI. Cày sâu PLC, Mạng TTCN, SCADA, Truyền động điện, ĐK Quá trình.</p>
+            </div>
+            <button type="button" data-apply-track="industrial" class="w-full py-2 rounded-lg bg-[#B91C1C] text-white text-xs font-bold hover:bg-[#991B1B] active:scale-95 transition">Áp dụng bộ môn Hướng 1</button>
+          </div>
+
+          <div class="border border-slate-200 rounded-xl p-3.5 bg-slate-50 flex flex-col justify-between gap-2.5">
+            <div>
+              <div class="flex items-center gap-1.5 text-sm font-extrabold text-[#B91C1C]">
+                <i data-lucide="bot" class="w-4 h-4 text-amber-600"></i> Hướng 2: Nhúng, IoT &amp; Robot / AI
+              </div>
+              <p class="text-xs text-slate-600 mt-1">Hợp lập trình firmware, thiết kế mạch, hệ thống thông minh &amp; R&amp;D. Cày sâu HT số, Vi điều khiển, DSP, Robot.</p>
+            </div>
+            <button type="button" data-apply-track="embedded" class="w-full py-2 rounded-lg bg-slate-800 text-white text-xs font-bold hover:bg-slate-900 active:scale-95 transition">Áp dụng bộ môn Hướng 2</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Elective Groups -->
+      <div id="electiveGroupsContainer" class="space-y-3"></div>
+    </section>
+
+    <!-- TAB 4: LUẬT HỌC BỔNG & GHIM MÀN HÌNH CHÍNH -->
+    <section id="tab-rules" class="tab-panel space-y-4">
+      <!-- Bẫy 14 tín HK3 -->
+      <div class="bg-red-50 border border-red-200 rounded-xl p-4">
+        <div class="flex items-center gap-2 text-sm font-extrabold text-[#C8102E]">
+          <i data-lucide="alert-triangle" class="w-4 h-4"></i> Bài học "Bẫy 14 tín ở HK3" — Tuyệt đối không lặp lại
+        </div>
+        <p class="text-xs sm:text-sm text-red-950 mt-1.5 leading-relaxed">
+          HK3 gốc có đúng 15 tín, nhưng học trước 1 môn 1 tín vào Hè năm 1 mà không kéo môn thay thế khiến HK3 còn <strong>14 tín (&lt; 15 tín)</strong>. Từ HK4 trở đi, luôn khóa chặt: <strong>tổng tín đẩy sang hè tối đa 7 tín</strong> (hoặc 8 tín nếu TC1 = 5 tín) và <strong>không rút môn từ HK8, HK9</strong> lên học sớm.
+        </p>
+      </div>
+
+      <!-- Verified TDTU Scholarship Rules -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+        <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-4 space-y-2">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-extrabold text-[#B91C1C]">HB Khuyến khích học tập</h3>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-rose-100 text-rose-900">QĐ 175/QĐ-TĐT</span>
+          </div>
+          <ul class="text-xs text-slate-700 space-y-1.5 list-disc pl-4">
+            <li><strong>Phạm vi:</strong> Ngành chính, xét từng kỳ từ năm 2. <strong>Không xét học kỳ cuối (HK10)</strong>.</li>
+            <li><strong>Tín chỉ:</strong> Tối thiểu <strong>15 tín/học kỳ chính</strong> (không cộng môn học trước/hè), hoặc đúng khung chuẩn nếu kỳ đó &lt; 15 tín (HK8, HK9).</li>
+            <li><strong>Điểm cải thiện:</strong> Theo QĐ 1830 (Điều 15), <strong>không tính điểm học cải thiện</strong> khi xét HB KKHT.</li>
+            <li><strong>Mức cấp:</strong> Khá = 100% bình quân học phí khung chuẩn; Giỏi = 110% Khá; Xuất sắc = 110% Giỏi (121% Khá).</li>
+          </ul>
+        </div>
+
+        <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-4 space-y-2">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-extrabold text-[#B91C1C]">HB Học tập &amp; Rèn luyện</h3>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-100 text-emerald-800">Theo năm học</span>
+          </div>
+          <ul class="text-xs text-slate-700 space-y-1.5 list-disc pl-4">
+            <li><strong>Phạm vi:</strong> Ngành chính, xét cuối năm học. <strong>Không xét năm cuối (HK9 &amp; HK10)</strong>.</li>
+            <li><strong>Điều kiện:</strong> Tín chỉ tích lũy &ge; chuẩn khung CTĐT; ĐTB lần học đầu &ge; 8,0 (không môn &lt; 5,0, không thi lại lần 2); ĐRL &ge; 80; không vi phạm nội quy.</li>
+            <li><strong>Mức cấp:</strong> Giỏi/Tốt: <strong>10 triệu</strong>; Giỏi/XS: <strong>12 triệu</strong>; XS/Tốt: <strong>15 triệu</strong>; XS/XS: <strong>20 triệu</strong> đồng/năm.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Official Links -->
+      <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-4">
+        <h3 class="text-sm font-bold text-[#B91C1C] mb-2">Văn bản chính thức TDTU</h3>
+        <div class="space-y-2 text-xs">
+          <a href="https://grad.tdtu.edu.vn/sites/graduate/files/GRAD/English_website/175Q%C4%90.2022.pdf" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-2.5 rounded-lg bg-slate-50 hover:bg-red-50 text-[#B91C1C] font-semibold transition">
+            <span>QĐ 175/QĐ-TĐT (20/01/2022) — Quy định xét cấp học bổng</span>
+            <i data-lucide="external-link" class="w-4 h-4 shrink-0"></i>
+          </a>
+          <a href="https://undergrad.tdtu.edu.vn/sites/undergrad/files/Undergrad/Vanban/Q%C4%90%2C1830_Quy%20ch%E1%BA%BF%20t%E1%BB%95%20ch%E1%BB%A9c%20v%C3%A0%20qu%E1%BA%A3n%20l%C3%BD%20%C4%91%C3%A0o%20t%E1%BA%A1o%20tuy%E1%BB%83n%20sinh%202021.pdf" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-2.5 rounded-lg bg-slate-50 hover:bg-red-50 text-[#B91C1C] font-semibold transition">
+            <span>QĐ 1830/QĐ-TĐT — Quy chế đào tạo ĐH (khóa TS2021+)</span>
+            <i data-lucide="external-link" class="w-4 h-4 shrink-0"></i>
+          </a>
+          <a href="https://student.tdtu.edu.vn/hoc-bong-khac/hoc-bong-hoc-tap-va-ren-luyen" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-2.5 rounded-lg bg-slate-50 hover:bg-red-50 text-[#B91C1C] font-semibold transition">
+            <span>Phòng CTHSSV — Học bổng học tập và rèn luyện</span>
+            <i data-lucide="external-link" class="w-4 h-4 shrink-0"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- Home Screen Pinning Guide + Reset -->
+      <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-4 space-y-3">
+        <h3 class="text-sm font-bold text-[#B91C1C] flex items-center gap-1.5">
+          <i data-lucide="smartphone" class="w-4 h-4"></i> Cách ghim ra màn hình chính điện thoại
+        </h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-slate-700">
+          <div class="p-3 rounded-lg bg-slate-50 border border-slate-100">
+            <div class="font-bold text-slate-900 mb-1">Android (Chrome)</div>
+            <ol class="list-decimal pl-4 space-y-1">
+              <li>Tải file HTML về máy (hoặc đẩy lên GitHub Pages làm <span class="font-mono-code">index.html</span>).</li>
+              <li>Mở trang bằng <strong>Chrome</strong>, chạm dấu <strong>⋮</strong> góc trên phải.</li>
+              <li>Chọn <strong>Thêm vào màn hình chính</strong> &rarr; <strong>Thêm</strong> để tạo icon bấm mở ngay.</li>
+            </ol>
+          </div>
+          <div class="p-3 rounded-lg bg-slate-50 border border-slate-100">
+            <div class="font-bold text-slate-900 mb-1">iPhone (Safari)</div>
+            <ol class="list-decimal pl-4 space-y-1">
+              <li>Mở trang web trên <strong>Safari</strong> (khi đẩy lên GitHub Pages hoặc link web).</li>
+              <li>Chạm nút <strong>Chia sẻ</strong> (hình vuông có mũi tên lên) ở cạnh dưới.</li>
+              <li>Chọn <strong>Thêm vào MH chính</strong> &rarr; <strong>Thêm</strong>.</li>
+            </ol>
+          </div>
+        </div>
+        <div class="pt-2 border-t border-slate-100 flex items-center justify-between">
+          <span class="text-xs text-slate-500">Đặt lại toàn bộ dấu tick &amp; lựa chọn tự chọn?</span>
+          <button id="btnRequestReset" type="button" class="px-3 py-1.5 rounded-lg border border-red-200 text-[#C8102E] text-xs font-bold hover:bg-red-50 transition">Đặt lại dữ liệu</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-white border-t border-slate-200 shadow-lg" style="padding-bottom: env(safe-area-inset-bottom, 0px);">
+    <div class="grid grid-cols-4 max-w-lg mx-auto">
+      <button type="button" data-tab="summer" class="nav-btn active flex flex-col items-center justify-center py-2 text-[11px] text-slate-500">
+        <span class="nav-pill px-3 py-1 rounded-full mb-0.5 transition"><i data-lucide="calendar-check" class="w-4 h-4"></i></span>
+        <span>Hè N2</span>
+      </button>
+      <button type="button" data-tab="roadmap" class="nav-btn flex flex-col items-center justify-center py-2 text-[11px] text-slate-500">
+        <span class="nav-pill px-3 py-1 rounded-full mb-0.5 transition"><i data-lucide="bar-chart-3" class="w-4 h-4"></i></span>
+        <span>Lộ trình</span>
+      </button>
+      <button type="button" data-tab="electives" class="nav-btn flex flex-col items-center justify-center py-2 text-[11px] text-slate-500">
+        <span class="nav-pill px-3 py-1 rounded-full mb-0.5 transition"><i data-lucide="cpu" class="w-4 h-4"></i></span>
+        <span>Tự chọn</span>
+      </button>
+      <button type="button" data-tab="rules" class="nav-btn flex flex-col items-center justify-center py-2 text-[11px] text-slate-500">
+        <span class="nav-pill px-3 py-1 rounded-full mb-0.5 transition"><i data-lucide="award" class="w-4 h-4"></i></span>
+        <span>Học bổng</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- In-page Modal (Home Guide / Reset Confirm) -->
+  <div id="appModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-xl space-y-3">
+      <div class="flex items-center justify-between">
+        <h3 id="modalTitle" class="text-base font-extrabold text-[#B91C1C]">Thông báo</h3>
+        <button id="btnCloseModal" type="button" class="p-1 rounded-lg text-slate-400 hover:bg-slate-100 hover:text-slate-700">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div id="modalBody" class="text-xs sm:text-sm text-slate-700 leading-relaxed space-y-2"></div>
+      <div id="modalFooter" class="flex justify-end gap-2 pt-2"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-20 md:bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-opacity duration-200">
+    <div id="toastText" class="px-4 py-2 rounded-full bg-slate-900 text-white text-xs font-semibold shadow-lg whitespace-nowrap"></div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'tdtu_khht_42500214_v1';
+
+    const SUMMER_OPTIONS = {
+      A: {
+        name: 'Option A (Khuyên dùng)',
+        credits: 5,
+        split: '16–15–16',
+        tc1Default: 4,
+        semCredits: [15, 5, 16, 15, 16, 12, 10, 12],
+        courses: [
+          { code: '701024', name: 'Quản lý doanh nghiệp', credits: 2, from: 'HK7', note: 'Không môn tiên quyết, nhẹ, nhiều ca sáng/chiều.' },
+          { code: '306106', name: 'Tư tưởng Hồ Chí Minh', credits: 2, from: 'HK7', note: 'Học trước để mở đường cho Lịch sử Đảng ở HK7.' },
+          { code: '403038', name: 'Thí nghiệm Điện tử công suất', credits: 1, from: 'HK5', note: 'Kiểm tra hệ thống có cho ĐK khi 403037 chưa ra điểm không.' }
+        ]
+      },
+      B: {
+        name: 'Option B (Dọn đại cương HK7)',
+        credits: 6,
+        split: '15–15–16',
+        tc1Default: 4,
+        semCredits: [15, 6, 15, 15, 16, 12, 10, 12],
+        courses: [
+          { code: '306106', name: 'Tư tưởng Hồ Chí Minh', credits: 2, from: 'HK7', note: 'Kiểm tra xem có được ĐK song song với 306105 không.' },
+          { code: '306105', name: 'Lịch sử Đảng CSVN', credits: 2, from: 'HK7', note: 'Nếu bị chặn tiên quyết bởi 306106, đổi về Option A.' },
+          { code: '701024', name: 'Quản lý doanh nghiệp', credits: 2, from: 'HK7', note: 'Không phụ thuộc mở lớp thí nghiệm.' }
+        ]
+      },
+      C: {
+        name: 'Option C (Đẩy kịch trần 7 tín)',
+        credits: 7,
+        split: '16–15–15',
+        tc1Default: 5,
+        semCredits: [15, 7, 16, 15, 15, 12, 10, 12],
+        courses: [
+          { code: '306106', name: 'Tư tưởng Hồ Chí Minh', credits: 2, from: 'HK7', note: 'Dọn gọn đại cương HK7.' },
+          { code: '306105', name: 'Lịch sử Đảng CSVN', credits: 2, from: 'HK7', note: 'Cần hệ thống cho ĐK song song.' },
+          { code: '701024', name: 'Quản lý doanh nghiệp', credits: 2, from: 'HK7', note: 'Nhẹ, dễ kéo điểm.' },
+          { code: '403038', name: 'Thí nghiệm Điện tử công suất', credits: 1, from: 'HK5', note: 'Bắt buộc chọn Nhóm TC1 = 5 tín ở HK7 để giữ >= 15 tín.' }
+        ]
+      }
+    };
+
+    const PORTAL_CHECKS = [
+      { id: 'chk_prereq_lsd', title: 'Kiểm tra tiên quyết Tư tưởng HCM (306106) -> Lịch sử Đảng (306105)', desc: 'Nếu bắt buộc học sau, chốt ngay Option A (5 tín).' },
+      { id: 'chk_lab_dtcs', title: 'Kiểm tra điều kiện mở lớp TN Điện tử công suất (403038)', desc: 'Nếu chưa cho đăng ký khi HK4 chưa có điểm 403037, đổi sang Option B hoặc thêm Thái độ sống 3 (L00041 - 0 tín).' },
+      { id: 'chk_stone_time', title: 'Tránh trùng lịch tập Stone Cheerleading (T3, T5, T7: 18:00 – 21:00)', desc: 'Ưu tiên chọn ca sáng/chiều cho các môn đại cương kỳ hè.' }
+    ];
+
+    const SEMESTERS_DATA = [
+      {
+        id: 'HK4', label: 'HK4 (HK2 2026–2027 — Đang học)', badge: 'Đạt (>= 15 tín)', badgeType: 'ok',
+        getCredits: () => 15,
+        getCourses: () => 'CTDL & Giải thuật (2), Điện tử công suất (3), LTĐKTĐ 1 (3), Thiết kế HT số 1 (3), TN Kỹ thuật số (1), Thực tập điện tử (1), CNXHKH (2 – kéo từ HK5), Kỹ năng mềm (0).',
+        note: '3 môn 3 tín chiếm 60% GPA học kỳ — học chắc ngay lần đầu vì điểm cải thiện không tính HB.'
+      },
+      {
+        id: 'HE2', label: 'Hè Năm 2 (Hè 2027 — Mở ĐK 21/12/2026)', badge: 'Kỳ hè (Không xét HB)', badgeType: 'amber',
+        getCredits: (opt) => SUMMER_OPTIONS[opt].credits,
+        getCourses: (opt) => SUMMER_OPTIONS[opt].courses.map(c => `${c.name} (${c.code} – ${c.credits})`).join(', ') + '.',
+        note: 'Giới hạn đăng ký hè tối đa theo QĐ 1830 là 18 tín, nhưng để giữ học bổng HK5–HK7 chỉ nên đẩy tối đa 5–7 tín.'
+      },
+      {
+        id: 'HK5', label: 'HK5 (Năm 3 – Kỳ 1)', badge: 'Đạt (>= 15 tín)', badgeType: 'ok',
+        getCredits: (opt) => SUMMER_OPTIONS[opt].semCredits[2],
+        getCourses: (opt) => opt === 'B'
+          ? 'Kỹ thuật vi điều khiển 1 (3), TN Vi điều khiển (1), Máy điện (3), TN Máy điện (1), PLC (2), Tín hiệu & Hệ thống (2), TN ĐTCS (1), Thái độ sống 3 (0), Mạng truyền thông CN (2 – kéo từ HK6).'
+          : 'Kỹ thuật vi điều khiển 1 (3), TN Vi điều khiển (1), Máy điện (3), TN Máy điện (1), PLC (2), Tín hiệu & Hệ thống (2), Thái độ sống 3 (0), Kỹ năng thiết yếu PTBV (L00050 – 4, kéo từ HK6).',
+        note: 'Nếu hệ thống không cho kéo L00050 (4 tín) lên HK5, đổi sang kéo Lịch sử Đảng (2) + Mạng TTCN (2) lên HK5.'
+      },
+      {
+        id: 'HK6', label: 'HK6 (Năm 3 – Kỳ 2)', badge: 'Đạt (>= 15 tín)', badgeType: 'ok',
+        getCredits: (opt) => SUMMER_OPTIONS[opt].semCredits[3],
+        getCourses: (opt) => opt === 'B'
+          ? 'Đồ án hệ thống nhúng (2), L00050 (4), Truyền động điện (3), TN Truyền động điện (1), Xử lý số tín hiệu (3), TN DSP (1), TN PLC (1). (Đẩy SCADA 2 tín sang HK7).'
+          : 'Đồ án hệ thống nhúng (2), Mạng truyền thông CN (2), SCADA (2), Truyền động điện (3), TN Truyền động điện (1), Xử lý số tín hiệu (3), TN DSP (1), TN PLC (1).',
+        note: 'Đã giảm từ 19 tín gốc xuống còn đúng 15 tín, rất vừa sức khi làm Đồ án hệ thống nhúng.'
+      },
+      {
+        id: 'HE3', label: 'Hè Năm 3 (Hè 2028)', badge: 'Không ĐK môn tín chỉ', badgeType: 'muted',
+        getCredits: () => 0,
+        getCourses: () => 'Tập trung thi Chứng chỉ Tiếng Anh (P15C55) và làm dự án/thực tập sớm.',
+        note: 'Không lấy thêm môn từ HK7 hay HK8 để bảo vệ ngưỡng học bổng.'
+      },
+      {
+        id: 'HK7', label: 'HK7 (Năm 4 – Kỳ 1)', badge: 'Đạt (>= 15 tín)', badgeType: 'ok',
+        getCredits: (opt) => SUMMER_OPTIONS[opt].semCredits[4],
+        getCourses: (opt) => {
+          const tc1 = opt === 'C' ? 'Nhóm Tự chọn 1 (5 tín: Cung cấp điện 3 + LTĐKTĐ 2)' : 'Nhóm Tự chọn 1 (4 tín)';
+          const extra = opt === 'A' ? 'Lịch sử Đảng CSVN (2), ' : (opt === 'B' ? 'SCADA (2 – từ HK6), ' : '');
+          return `Điều khiển quá trình (3), TN ĐKQT (1), Đồ án chuyên ngành (2), Kỹ thuật robot (2), TN Robot (1), TN Mạng TTCN (1), ${extra}${tc1}, Chứng chỉ Tiếng Anh (0).`;
+        },
+        note: 'Chốt xong Chứng chỉ Tiếng Anh (P15C55) muộn nhất trong kỳ này.'
+      },
+      {
+        id: 'HK8', label: 'HK8 (Năm 4 – Kỳ 2)', badge: 'Đạt (Đúng sơ đồ)', badgeType: 'ok',
+        getCredits: () => 12,
+        getCourses: () => 'Nhóm Tự chọn 2 (tối thiểu 9 tín) + Nhóm Tự chọn 3 (tối thiểu 3 tín).',
+        note: 'Giữ đúng 100% sơ đồ đào tạo (không rút môn lên kỳ trước) để hưởng diện ngoại lệ < 15 tín.'
+      },
+      {
+        id: 'HK9', label: 'HK9 (Năm 5 – Kỳ 1)', badge: 'Đạt HB KKHT (Đúng sơ đồ)', badgeType: 'ok',
+        getCredits: () => 10,
+        getCourses: () => 'Kỹ năng thực hành chuyên môn (403CM7 – 2), Tập sự nghề nghiệp (403118 – 8).',
+        note: 'Đủ điều kiện xét HB KKHT nếu học đúng sơ đồ; lưu ý HB Học tập & Rèn luyện (theo năm) không xét năm cuối (HK9–HK10).'
+      },
+      {
+        id: 'HK10', label: 'HK10 (Năm 5 – Kỳ 2 — Học kỳ cuối)', badge: 'Không xét HB (HK cuối)', badgeType: 'muted',
+        getCredits: () => 12,
+        getCourses: () => 'Đồ án tốt nghiệp (403121 – 12).',
+        note: 'Theo QĐ 175/QĐ-TĐT (Điều 13), TDTU không xét Học bổng khuyến khích học tập ở học kỳ cuối.'
+      }
+    ];
+
+    const ELECTIVE_GROUPS = [
+      {
+        id: 'tc1', title: 'Nhóm Tự chọn 1 (HK7 — Mã 43020_250403)', min: 4,
+        items: [
+          { code: '403039', name: 'Lý thuyết điều khiển tự động 2', credits: 2, tag: 'Cả 2 hướng' },
+          { code: '402142', name: 'Phương pháp tính và giải thuật', credits: 2, tag: 'Cả 2 hướng' },
+          { code: '401069', name: 'Cung cấp điện', credits: 3, tag: 'Hướng 1 (TĐH CN)' },
+          { code: '401118', name: 'Năng lượng tái tạo và ứng dụng', credits: 3, tag: 'Mở rộng' }
+        ]
+      },
+      {
+        id: 'tc2', title: 'Nhóm Tự chọn 2 (HK8 — Mã 43030_250403)', min: 9,
+        items: [
+          { code: 'TC2_TD', name: 'Tự động điều khiển truyền động điện', credits: 3, tag: 'Hướng 1' },
+          { code: 'TC2_SCADA', name: 'SCADA và TĐH trạm điện', credits: 3, tag: 'Hướng 1' },
+          { code: 'TC2_QT', name: 'Tự động hóa điều khiển quá trình', credits: 3, tag: 'Hướng 1' },
+          { code: 'TC2_IOT', name: 'Kiến trúc & giao thức IoT', credits: 3, tag: 'Hướng 2' },
+          { code: 'TC2_ROB', name: 'Động lực học & điều khiển robot', credits: 3, tag: 'Hướng 2' },
+          { code: 'TC2_ML', name: 'Học máy & ứng dụng (hoặc Trí tuệ nhân tạo)', credits: 3, tag: 'Hướng 2' }
+        ]
+      },
+      {
+        id: 'tc3', title: 'Nhóm Tự chọn 3 (HK8 — Mã 43029_250403)', min: 3,
+        items: [
+          { code: '40313860', name: 'Chuyên đề nghiên cứu về tự động truyền động', credits: 3, tag: 'Hướng 1' },
+          { code: '40313960', name: 'Chuyên đề nghiên cứu về đo lường', credits: 3, tag: 'Hướng 1' },
+          { code: '40313660', name: 'Chuyên đề nghiên cứu về robot', credits: 3, tag: 'Hướng 2' },
+          { code: '40313760', name: 'Chuyên đề nghiên cứu về cơ điện tử', credits: 3, tag: 'Hướng 2' },
+          { code: '404108', name: 'AI & thị giác máy tính', credits: 3, tag: 'Hướng 2' }
+        ]
+      }
+    ];
+
+    const TRACK_PRESETS = {
+      industrial: ['403039', '402142', 'TC2_TD', 'TC2_SCADA', 'TC2_QT', '40313860'],
+      embedded: ['403039', '402142', 'TC2_IOT', 'TC2_ROB', 'TC2_ML', '40313660']
+    };
+
+    const DEFAULT_STATE = {
+      activeTab: 'summer',
+      option: 'A',
+      checkedCourses: {},
+      checkedPortal: {},
+      selectedElectives: ['403039', '402142', 'TC2_TD', 'TC2_SCADA', 'TC2_QT', '40313860'],
+      simSummer: 5,
+      simTc1: 4,
+      openSemesters: { HK4: true, HE2: true, HK5: true }
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return JSON.parse(JSON.stringify(DEFAULT_STATE));
+        const parsed = JSON.parse(raw);
+        return Object.assign(JSON.parse(JSON.stringify(DEFAULT_STATE)), parsed);
+      } catch (e) {
+        return JSON.parse(JSON.stringify(DEFAULT_STATE));
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    let state = loadState();
+    let creditsChart = null;
+    let toastTimer = null;
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      const txt = document.getElementById('toastText');
+      txt.textContent = msg;
+      el.classList.remove('opacity-0');
+      el.classList.add('opacity-100');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.remove('opacity-100');
+        el.classList.add('opacity-0');
+      }, 2200);
+    }
+
+    function copyText(text, label) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          showToast('Đã copy: ' + label);
+        }).catch(() => fallbackCopy(text, label));
+      } else {
+        fallbackCopy(text, label);
+      }
+    }
+
+    function fallbackCopy(text, label) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('Đã copy: ' + label);
+      } catch (e) {
+        showToast('Không thể copy tự động');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function openModal(title, bodyHtml, footerHtml) {
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalBody').innerHTML = bodyHtml;
+      document.getElementById('modalFooter').innerHTML = footerHtml;
+      document.getElementById('appModal').classList.remove('hidden');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function closeModal() {
+      document.getElementById('appModal').classList.add('hidden');
+    }
+
+    function switchTab(tabId) {
+      state.activeTab = tabId;
+      saveState();
+      document.querySelectorAll('.tab-panel').forEach(p => {
+        p.classList.toggle('active', p.id === 'tab-' + tabId);
+      });
+      document.querySelectorAll('[data-tab]').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-tab') === tabId);
+      });
+      if (tabId === 'roadmap') {
+        renderChart();
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderKPIs() {
+      const opt = SUMMER_OPTIONS[state.option];
+      document.getElementById('kpiSummerVal').textContent = `${opt.credits} tín (${state.option})`;
+      document.getElementById('kpiSummerSub').textContent = state.option === 'C' ? 'Cần TC1 = 5 tín' : 'Trần an toàn: 7 tín';
+      document.getElementById('kpiSplitVal').textContent = opt.split;
+      document.getElementById('kpiSplitSub').textContent = 'Mọi kỳ >= 15 tín';
+
+      const totalChecks = opt.courses.length + PORTAL_CHECKS.length;
+      const doneCourses = opt.courses.filter(c => state.checkedCourses[c.code]).length;
+      const donePortal = PORTAL_CHECKS.filter(c => state.checkedPortal[c.id]).length;
+      const done = doneCourses + donePortal;
+      const pct = totalChecks > 0 ? Math.round((done / totalChecks) * 100) : 0;
+      document.getElementById('kpiCheckVal').textContent = `${done} / ${totalChecks}`;
+      document.getElementById('kpiCheckBar').style.width = `${pct}%`;
+    }
+
+    function renderSummerTab() {
+      const opt = SUMMER_OPTIONS[state.option];
+      document.querySelectorAll('[data-option]').forEach(btn => {
+        btn.classList.toggle('selected', btn.getAttribute('data-option') === state.option);
+      });
+      document.getElementById('selectedOptionTitle').textContent = `Danh sách môn đăng ký — ${opt.name} (${opt.credits} tín)`;
+
+      const listEl = document.getElementById('summerCoursesList');
+      listEl.innerHTML = opt.courses.map(c => {
+        const checked = !!state.checkedCourses[c.code];
+        return `
+          <div class="p-3.5 flex items-start gap-3 hover:bg-slate-50 transition">
+            <input type="checkbox" data-course-code="${c.code}" ${checked ? 'checked' : ''} class="mt-1 w-5 h-5 rounded border-slate-300 text-[#B91C1C] focus:ring-[#B91C1C] cursor-pointer shrink-0">
+            <div class="flex-1 min-w-0">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="font-mono-code text-xs font-bold px-1.5 py-0.5 rounded bg-red-100 text-[#991B1B]">${c.code}</span>
+                <span class="text-sm font-bold text-slate-900 ${checked ? 'check-done' : ''}">${c.name}</span>
+                <span class="text-[11px] font-bold px-1.5 py-0.5 rounded bg-amber-100 text-amber-800">${c.credits} tín</span>
+                <span class="text-[11px] text-slate-400">từ ${c.from}</span>
+              </div>
+              <p class="text-xs text-slate-500 mt-1">${c.note}</p>
+            </div>
+            <button type="button" data-copy-code="${c.code}" class="shrink-0 p-2 rounded-lg bg-slate-100 hover:bg-red-100 text-slate-600 hover:text-[#B91C1C] active:scale-95 transition" title="Copy mã môn ${c.code}">
+              <i data-lucide="copy" class="w-4 h-4"></i>
+            </button>
+          </div>
+        `;
+      }).join('');
+
+      const portalEl = document.getElementById('portalChecklist');
+      portalEl.innerHTML = PORTAL_CHECKS.map(item => {
+        const checked = !!state.checkedPortal[item.id];
+        return `
+          <label class="p-3.5 flex items-start gap-3 hover:bg-slate-50 transition cursor-pointer">
+            <input type="checkbox" data-portal-id="${item.id}" ${checked ? 'checked' : ''} class="mt-0.5 w-5 h-5 rounded border-slate-300 text-[#B91C1C] focus:ring-[#B91C1C] shrink-0">
+            <div class="flex-1 min-w-0">
+              <div class="text-xs sm:text-sm font-semibold text-slate-800 ${checked ? 'check-done' : ''}">${item.title}</div>
+              <div class="text-xs text-slate-500 mt-0.5">${item.desc}</div>
+            </div>
+          </label>
+        `;
+      }).join('');
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function renderSimulator() {
+      const summer = Number(state.simSummer);
+      const tc1 = Number(state.simTc1);
+      const totalPool = 13 + 19 + (16 + tc1); // 52 when tc1=4, 53 when tc1=5
+      const remaining = totalPool - summer;
+      const maxSafeSummer = totalPool - 45;
+
+      document.getElementById('simSummerRange').value = summer;
+      document.getElementById('simSummerLabel').textContent = `${summer} tín`;
+
+      document.querySelectorAll('.sim-tc1-btn').forEach(btn => {
+        const val = Number(btn.getAttribute('data-tc1'));
+        if (val === tc1) {
+          btn.className = 'sim-tc1-btn flex-1 py-1.5 rounded-lg text-xs font-bold border-2 border-[#B91C1C] bg-red-50 text-[#B91C1C]';
+        } else {
+          btn.className = 'sim-tc1-btn flex-1 py-1.5 rounded-lg text-xs font-bold border-2 border-slate-200 bg-white text-slate-600';
+        }
+      });
+
+      const pill = document.getElementById('simStatusPill');
+      const box = document.getElementById('simMessageBox');
+      const headerBadge = document.getElementById('headerStatusBadge');
+
+      if (remaining >= 45) {
+        const buffer = remaining - 45;
+        const avg = (remaining / 3).toFixed(1);
+        pill.className = 'px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800';
+        pill.textContent = 'An toàn học bổng';
+        box.className = 'rounded-lg p-3 text-xs leading-relaxed bg-emerald-50 border border-emerald-200 text-emerald-900';
+        box.innerHTML = `Quỹ 3 kỳ chính HK5–HK7 còn <strong>${remaining} tín</strong> (trung bình ${avg} tín/kỳ, dư <strong>${buffer} tín</strong> trên ngưỡng tối thiểu 45 tín). Cả 3 kỳ đều đạt chuẩn &ge; 15 tín và không cần rút môn từ HK8–HK9.`;
+        headerBadge.className = 'hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-500/20 text-emerald-100 border border-emerald-300/30';
+        headerBadge.innerHTML = '<i data-lucide="shield-check" class="w-3.5 h-3.5"></i><span>Đạt chuẩn 15+ tín</span>';
+      } else {
+        const deficit = 45 - remaining;
+        pill.className = 'px-2.5 py-1 rounded-full text-xs font-bold bg-red-100 text-[#C8102E]';
+        pill.textContent = 'Cảnh báo hụt HB!';
+        box.className = 'rounded-lg p-3 text-xs leading-relaxed bg-red-50 border border-red-200 text-red-900';
+        box.innerHTML = `<strong>Nguy hiểm!</strong> Học hè ${summer} tín với TC1 = ${tc1} tín chỉ còn lại <strong>${remaining} tín</strong> cho 3 kỳ HK5–HK7 (thiếu <strong>${deficit} tín</strong> so với ngưỡng 45 tín). Bạn sẽ bị hụt dưới 15 tín giống HK3! Hãy giảm tải hè xuống tối đa <strong>${maxSafeSummer} tín</strong> hoặc tăng Nhóm TC1 lên 5 tín.`;
+        headerBadge.className = 'hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-red-500/30 text-red-100 border border-red-300/40';
+        headerBadge.innerHTML = '<i data-lucide="alert-triangle" class="w-3.5 h-3.5"></i><span>Cảnh báo hụt 15 tín</span>';
+      }
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function renderSemesters() {
+      const container = document.getElementById('semestersAccordion');
+      const badgeStyles = {
+        ok: 'bg-emerald-100 text-emerald-800',
+        amber: 'bg-amber-100 text-amber-800',
+        muted: 'bg-slate-200 text-slate-700'
+      };
+
+      container.innerHTML = SEMESTERS_DATA.map(s => {
+        const isOpen = !!state.openSemesters[s.id];
+        const cr = s.getCredits(state.option);
+        const courses = s.getCourses(state.option);
+        return `
+          <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+            <button type="button" data-sem-toggle="${s.id}" class="w-full px-4 py-3 flex items-center justify-between gap-2 text-left hover:bg-slate-50 transition">
+              <div class="min-w-0">
+                <div class="text-xs sm:text-sm font-bold text-slate-900">${s.label}</div>
+                <div class="flex flex-wrap items-center gap-1.5 mt-1">
+                  <span class="font-mono-code text-[11px] font-bold px-2 py-0.5 rounded bg-red-50 text-[#B91C1C]">${cr} tín</span>
+                  <span class="text-[11px] font-semibold px-2 py-0.5 rounded ${badgeStyles[s.badgeType]}">${s.badge}</span>
+                </div>
+              </div>
+              <i data-lucide="${isOpen ? 'chevron-up' : 'chevron-down'}" class="w-4 h-4 text-slate-400 shrink-0"></i>
+            </button>
+            <div class="${isOpen ? 'block' : 'hidden'} px-4 pb-3.5 pt-1 border-t border-slate-100 text-xs text-slate-700 space-y-1.5">
+              <p><strong>Môn học:</strong> ${courses}</p>
+              <p class="text-slate-500"><strong>Lưu ý:</strong> ${s.note}</p>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const allOpen = SEMESTERS_DATA.every(s => state.openSemesters[s.id]);
+      document.getElementById('btnToggleAllSem').textContent = allOpen ? 'Thu gọn tất cả' : 'Mở rộng tất cả';
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function renderChart() {
+      const ctx = document.getElementById('creditsChart');
+      if (!ctx || typeof Chart === 'undefined') return;
+      const opt = SUMMER_OPTIONS[state.option];
+      document.getElementById('chartTitle').textContent = `Biểu đồ tín chỉ: Sơ đồ gốc vs. ${opt.name}`;
+
+      const labels = ['HK4', 'Hè N2', 'HK5', 'HK6', 'HK7', 'HK8*', 'HK9*', 'HK10'];
+      const originalData = [15, 0, 13, 19, 20, 12, 10, 12];
+      const optData = opt.semCredits;
+      const barColors = optData.map((_, idx) => {
+        if (idx === 1) return '#D97706';
+        if (idx === 7) return '#78716C';
+        return '#B91C1C';
+      });
+
+      if (creditsChart) {
+        creditsChart.data.datasets[1].label = opt.name;
+        creditsChart.data.datasets[1].data = optData;
+        creditsChart.data.datasets[1].backgroundColor = barColors;
+        creditsChart.update();
+        return;
+      }
+
+      creditsChart = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels,
+          datasets: [
+            {
+              label: 'Sơ đồ gốc',
+              data: originalData,
+              backgroundColor: '#D6D3D1',
+              borderRadius: 5,
+              barPercentage: 0.8
+            },
+            {
+              label: opt.name,
+              data: optData,
+              backgroundColor: barColors,
+              borderRadius: 5,
+              barPercentage: 0.8
+            },
+            {
+              type: 'line',
+              label: 'Ngưỡng 15 tín',
+              data: [15, 15, 15, 15, 15, 15, 15, 15],
+              borderColor: '#1C1917',
+              borderWidth: 2,
+              borderDash: [6, 4],
+              pointRadius: 0,
+              fill: false
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              position: 'bottom',
+              labels: { boxWidth: 12, font: { size: 11, family: 'Inter' } }
+            }
+          },
+          scales: {
+            y: {
+              beginAtZero: true,
+              max: 22,
+              ticks: { stepSize: 5, font: { size: 11 } },
+              grid: { color: '#F1F5F9' }
+            },
+            x: {
+              ticks: { font: { size: 11, weight: 'bold' } },
+              grid: { display: false }
+            }
+          }
+        }
+      });
+    }
+
+    function renderElectives() {
+      const container = document.getElementById('electiveGroupsContainer');
+      const selectedSet = new Set(state.selectedElectives);
+
+      container.innerHTML = ELECTIVE_GROUPS.map(group => {
+        const sum = group.items.reduce((acc, item) => acc + (selectedSet.has(item.code) ? item.credits : 0), 0);
+        const ok = sum >= group.min;
+        const pct = Math.min(100, Math.round((sum / group.min) * 100));
+        return `
+          <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+            <div class="px-4 py-3 bg-slate-50 border-b border-slate-100">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h3 class="text-xs sm:text-sm font-bold text-[#B91C1C]">${group.title}</h3>
+                <span class="text-xs font-bold px-2.5 py-0.5 rounded-full ${ok ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">
+                  ${sum} / ${group.min} tín ${ok ? '(Đạt)' : '(Chưa đủ)'}
+                </span>
+              </div>
+              <div class="w-full h-1.5 bg-slate-200 rounded-full mt-2 overflow-hidden">
+                <div class="h-full ${ok ? 'bg-emerald-600' : 'bg-amber-500'} rounded-full transition-all duration-300" style="width:${pct}%"></div>
+              </div>
+            </div>
+            <div class="divide-y divide-slate-100">
+              ${group.items.map(item => {
+                const isSel = selectedSet.has(item.code);
+                return `
+                  <label class="px-4 py-3 flex items-center gap-3 hover:bg-slate-50 cursor-pointer transition">
+                    <input type="checkbox" data-elective-code="${item.code}" ${isSel ? 'checked' : ''} class="w-5 h-5 rounded border-slate-300 text-[#B91C1C] focus:ring-[#B91C1C] shrink-0">
+                    <div class="flex-1 min-w-0">
+                      <div class="text-xs sm:text-sm font-semibold text-slate-900">${item.name}</div>
+                      <div class="flex items-center gap-2 mt-0.5">
+                        <span class="font-mono-code text-[11px] text-slate-500">${item.code}</span>
+                        <span class="text-[11px] px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 font-medium">${item.tag}</span>
+                      </div>
+                    </div>
+                    <span class="font-mono-code text-xs font-bold text-[#B91C1C] shrink-0">${item.credits} tín</span>
+                  </label>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderAll() {
+      renderKPIs();
+      renderSummerTab();
+      renderSimulator();
+      renderSemesters();
+      renderElectives();
+      switchTab(state.activeTab);
+    }
+
+    // Event Listeners
+    document.addEventListener('click', (e) => {
+      const tabBtn = e.target.closest('[data-tab]');
+      if (tabBtn) {
+        switchTab(tabBtn.getAttribute('data-tab'));
+        return;
+      }
+
+      const optBtn = e.target.closest('[data-option]');
+      if (optBtn) {
+        const nextOpt = optBtn.getAttribute('data-option');
+        state.option = nextOpt;
+        state.simSummer = SUMMER_OPTIONS[nextOpt].credits;
+        state.simTc1 = SUMMER_OPTIONS[nextOpt].tc1Default;
+        saveState();
+        renderKPIs();
+        renderSummerTab();
+        renderSimulator();
+        renderSemesters();
+        if (state.activeTab === 'roadmap') renderChart();
+        showToast('Đã chuyển sang ' + SUMMER_OPTIONS[nextOpt].name);
+        return;
+      }
+
+      const copyBtn = e.target.closest('[data-copy-code]');
+      if (copyBtn) {
+        const code = copyBtn.getAttribute('data-copy-code');
+        copyText(code, 'mã môn ' + code);
+        return;
+      }
+
+      const semToggle = e.target.closest('[data-sem-toggle]');
+      if (semToggle) {
+        const id = semToggle.getAttribute('data-sem-toggle');
+        state.openSemesters[id] = !state.openSemesters[id];
+        saveState();
+        renderSemesters();
+        return;
+      }
+
+      const tc1Btn = e.target.closest('.sim-tc1-btn');
+      if (tc1Btn) {
+        state.simTc1 = Number(tc1Btn.getAttribute('data-tc1'));
+        saveState();
+        renderSimulator();
+        return;
+      }
+
+      const trackBtn = e.target.closest('[data-apply-track]');
+      if (trackBtn) {
+        const track = trackBtn.getAttribute('data-apply-track');
+        state.selectedElectives = [...TRACK_PRESETS[track]];
+        saveState();
+        renderElectives();
+        showToast(track === 'industrial' ? 'Đã áp dụng Hướng 1 (PLC/SCADA)' : 'Đã áp dụng Hướng 2 (Nhúng/IoT/Robot)');
+        return;
+      }
+    });
+
+    document.addEventListener('change', (e) => {
+      const courseChk = e.target.closest('[data-course-code]');
+      if (courseChk) {
+        const code = courseChk.getAttribute('data-course-code');
+        state.checkedCourses[code] = courseChk.checked;
+        saveState();
+        renderKPIs();
+        renderSummerTab();
+        return;
+      }
+
+      const portalChk = e.target.closest('[data-portal-id]');
+      if (portalChk) {
+        const id = portalChk.getAttribute('data-portal-id');
+        state.checkedPortal[id] = portalChk.checked;
+        saveState();
+        renderKPIs();
+        renderSummerTab();
+        return;
+      }
+
+      const elecChk = e.target.closest('[data-elective-code]');
+      if (elecChk) {
+        const code = elecChk.getAttribute('data-elective-code');
+        const set = new Set(state.selectedElectives);
+        if (elecChk.checked) set.add(code);
+        else set.delete(code);
+        state.selectedElectives = Array.from(set);
+        saveState();
+        renderElectives();
+        return;
+      }
+    });
+
+    document.getElementById('simSummerRange').addEventListener('input', (e) => {
+      state.simSummer = Number(e.target.value);
+      saveState();
+      renderSimulator();
+    });
+
+    document.getElementById('btnCopyAllCodes').addEventListener('click', () => {
+      const codes = SUMMER_OPTIONS[state.option].courses.map(c => c.code).join(', ');
+      copyText(codes, codes);
+    });
+
+    document.getElementById('btnToggleAllSem').addEventListener('click', () => {
+      const allOpen = SEMESTERS_DATA.every(s => state.openSemesters[s.id]);
+      SEMESTERS_DATA.forEach(s => { state.openSemesters[s.id] = !allOpen; });
+      saveState();
+      renderSemesters();
+    });
+
+    document.getElementById('btnOpenHomeGuide').addEventListener('click', () => {
+      openModal(
+        'Ghim ứng dụng ra màn hình chính',
+        `<p>Để bấm mở app này trực tiếp từ màn hình chính điện thoại (giống app thật):</p>
+         <ol class="list-decimal pl-5 space-y-1.5">
+           <li><strong>Cách nhanh nhất (Android):</strong> Tải file <span class="font-mono-code font-bold">KHHT_HocBong_TDTU.html</span> về máy, mở bằng <strong>Chrome</strong> &rarr; chạm dấu <strong>⋮</strong> góc trên phải &rarr; chọn <strong>Thêm vào màn hình chính</strong>.</li>
+           <li><strong>Hoặc dùng GitHub Pages (Android &amp; iOS):</strong> Đổi tên file thành <span class="font-mono-code font-bold">index.html</span> rồi đẩy lên repo GitHub Pages của bạn, sau đó mở link bằng Chrome/Safari và chọn <strong>Thêm vào màn hình chính</strong>.</li>
+         </ol>`,
+        `<button type="button" id="modalOkBtn" class="px-4 py-2 rounded-lg bg-[#B91C1C] text-white text-xs font-bold">Đã hiểu</button>`
+      );
+      document.getElementById('modalOkBtn').addEventListener('click', closeModal);
+    });
+
+    document.getElementById('btnRequestReset').addEventListener('click', () => {
+      openModal(
+        'Đặt lại toàn bộ dữ liệu?',
+        '<p>Thao tác này sẽ xóa toàn bộ dấu tick checklist, lựa chọn phương án và môn tự chọn đã lưu trên thiết bị này.</p>',
+        `<button type="button" id="modalCancelReset" class="px-3.5 py-2 rounded-lg bg-slate-100 text-slate-700 text-xs font-bold">Hủy</button>
+         <button type="button" id="modalConfirmReset" class="px-3.5 py-2 rounded-lg bg-[#C8102E] text-white text-xs font-bold">Xác nhận đặt lại</button>`
+      );
+      document.getElementById('modalCancelReset').addEventListener('click', closeModal);
+      document.getElementById('modalConfirmReset').addEventListener('click', () => {
+        state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+        saveState();
+        closeModal();
+        renderAll();
+        showToast('Đã đặt lại về mặc định');
+      });
+    });
+
+    document.getElementById('btnCloseModal').addEventListener('click', closeModal);
+    document.getElementById('appModal').addEventListener('click', (e) => {
+      if (e.target.id === 'appModal') closeModal();
+    });
+
+    renderAll();
+  </script>
+</body>
+</html>
